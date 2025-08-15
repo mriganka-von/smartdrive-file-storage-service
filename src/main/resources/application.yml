@@ -1,0 +1,39 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: upload-download-service
+  cloud:
+    aws:
+      region:
+        static: us-east-1
+
+aws:
+  region: us-east-1
+  s3:
+    bucket-name: vaultsearch-uploads
+  dynamodb:
+    table-name: vaultsearch-metadata
+  sqs:
+    queue-name: vaultsearch-queue
+    queue-url: https://sqs.us-east-1.amazonaws.com/159014723710/vaultsearch-queue
+
+logging:
+  level:
+    com.vaultsearch: DEBUG
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0   # Sample 100% of requests for development
+    propagation:
+      type: W3C
+  otlp:
+    tracing:
+      # Use env var if provided, otherwise default to in-cluster collector service
+      endpoint: ${OTEL_EXPORTER_OTLP_TRACES_HTTP_ENDPOINT:http://otel-collector:4318/v1/traces}
+    metrics:
+      export:
+        enabled: true
+        url: ${OTEL_EXPORTER_OTLP_METRICS_ENDPOINT:http://otel-collector:4318/v1/metrics}
